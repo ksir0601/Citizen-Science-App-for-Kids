@@ -37,6 +37,7 @@ function Navbar() {
                 <NavLink to='/' end className='home'>Home</NavLink>
 
                 <h2>Your Classes</h2>
+                <NavLink to='/classes/new' className='add'>Add New Class</NavLink>
                 <NavLink to='/new-project' className='new-project'>Add New Project</NavLink>
 
                 <nav>
@@ -56,14 +57,22 @@ function Navbar() {
                             </button>
 
                             {openClassId === c.id && (
-                                c.projects.length === 0
-                                    ? <p>No projects yet.</p>
-                                    : c.projects.map((p) => (
-                                        <NavLink key={p.id} to={`/projects/${p.id}`} className="project">
-                                            <span>{p.name}</span>
-                                            <span>{p.is_open ? p.join_code : 'Closed'}</span>
+                                <>
+                                    {c.id !== 'no-class' && (
+                                        <NavLink to={`/classes/${c.id}`} end className="project">
+                                            <span>View Class</span>
                                         </NavLink>
-                                    ))
+                                    )}
+
+                                    {c.projects.length === 0
+                                        ? <p>No projects yet.</p>
+                                        : c.projects.map((p) => (
+                                            <NavLink key={p.id} to={`/projects/${p.id}`} className="project">
+                                                <span>{p.name}</span>
+                                                <span>{p.is_open ? p.join_code : 'Closed'}</span>
+                                            </NavLink>
+                                        ))}
+                                </>
                             )}
                         </section>
                     ))}
