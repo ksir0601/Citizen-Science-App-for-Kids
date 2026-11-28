@@ -40,7 +40,7 @@
     color: var(--sand);
 }
 
-/* Home link */
+/* Home link, styled like a project row */
 .navbar .home {
     margin-bottom: 20px;
     padding: 9px 12px;
@@ -67,8 +67,9 @@
     opacity: 0.7;
 }
 
-.navbar .new-project {
-    margin: 0 0 24px;
+/* Add New Class and Add New Project */
+.navbar .add {
+    margin: 0 0 8px;
     padding: 10px;
     border: 2px dashed var(--sand);
     border-radius: 8px;
@@ -78,8 +79,8 @@
     text-align: center;
 }
 
-.navbar .new-project:hover,
-.navbar .new-project.active {
+.navbar .add:hover,
+.navbar .add.active {
     background: rgba(242, 204, 143, 0.1);
 }
 
@@ -95,6 +96,7 @@
 }
 
 .navbar nav {
+    margin-top: 16px;
     flex: 1;
     overflow-y: auto;
 }
