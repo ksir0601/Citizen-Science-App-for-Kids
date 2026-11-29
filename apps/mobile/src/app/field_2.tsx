@@ -2,7 +2,7 @@ import NavBar from "@/components/NavBar";
 import Screen from "@/components/Screen";
 import QuestionInput from "@/components/Switch";
 import { useProject } from "@/lib/ProjectContext";
-import { Link, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useDraftAnswer } from "./hooks/useDraftAnswer";
 
@@ -10,12 +10,15 @@ import { useDraftAnswer } from "./hooks/useDraftAnswer";
 
 
 export default function Field_2() {
+  console.log("page 2");
   const { projectId } = useLocalSearchParams<{ projectId: string }>();
   const { questions } = useProject();
   const question = questions
     .filter((q) => q.project_id === projectId)
     .sort((a, b) => a.position - b.position)[1];
   const {draft, setDraft, commit } = useDraftAnswer(question?.id ?? "")
+
+
  
 
 
@@ -36,20 +39,21 @@ export default function Field_2() {
       )}
     </View>
     <View style={styles.footerRow}>
-    <Link href={{ pathname: '/field_1', params: { projectId } }} asChild>
-        <Pressable>
-            <Text style={styles.footerLeft}>
-                Back
-            </Text>
-        </Pressable>
-    </Link>
-    <Link href={{ pathname: '/field_3', params: { projectId } }} asChild onPress={commit}>
-        <Pressable>
-            <Text style={styles.footerRight}>
-                Next
-            </Text>
-        </Pressable>
-    </Link>
+    <Pressable
+      onPress={() => {
+        router.back();
+      }}
+    >
+      <Text style={styles.footerLeft}>Back</Text>
+    </Pressable>
+      <Pressable
+        onPress={() => {
+          commit();
+          router.push({ pathname: "/field_3", params: { projectId } });
+        }}
+      >
+        <Text style={styles.footerRight}>Next</Text>
+      </Pressable>
     </View>
 
     </Screen>
@@ -73,7 +77,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    top: 300,
+    top: 100,
   },
   footerLeft:{
     fontSize: 14,

@@ -68,47 +68,42 @@ export default function Index() {
 
 
 const styles = StyleSheet.create({
-  inputGroup: {
-    width: "50%",
-    alignItems: 'flex-start',
-    marginTop: 20,
-  },
+inputGroup: {
+  width: 200,
+  alignSelf: "center",
+  alignItems: "flex-start",
+  marginTop: 20,
+},
   input: {
-    width: 200,
+    width: "100%",
     marginTop: 4,
     padding: 12,
     borderRadius: 10,
-    backgroundColor: '#EFEFD0',
+    backgroundColor: "#EFEFD0",
+  },
+  button: {
+    alignSelf: "center",
+    marginTop: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 32,
+    borderRadius: 10,
+    backgroundColor: "#81B29A",
   },
   label:{
     fontSize: 16,
     fontFamily: 'PlaypenSan-SemiBold',
     color: '#CCCCCC',
+    textAlign: 'center',
 
-  },
-  button: {
-    marginTop: 16,
-    paddingVertical: 12,
-    paddingHorizontal: 32,
-    borderRadius: 10,
-    backgroundColor: '#81B29A'
-  },
-  buttonText: {
-    color: '#CCCCCC',
-    fontFamily: 'PlaypenSans-Bold',
-  },
+    },
+    buttonText: {
+      color: '#CCCCCC',
+      fontFamily: 'PlaypenSans-Bold',
+    },
 
-  register: {
-    fontSize: 10,
-    textDecorationLine: 'underline',
-    alignItems: 'center',
-    paddingTop: 300,
-    color: '#CCCCCC'
-
-  },
-  error: {
-    color: "#E07A5F",
-    fontSize: 14,
-    marginTop: 6,
+    error: {
+      color: "#E07A5F",
+      fontSize: 14,
+      marginTop: 6,
   }
 });

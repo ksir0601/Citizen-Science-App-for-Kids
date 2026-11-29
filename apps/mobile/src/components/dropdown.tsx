@@ -1,5 +1,5 @@
-import { View, StyleSheet  } from "react-native";
 import { Picker } from '@react-native-picker/picker';
+import { StyleSheet, View } from "react-native";
 
 
 
@@ -10,6 +10,7 @@ type Props = {
 }
 
 export default function DropDown({options, value, onChange}: Props) {
+   console.log("rendered");
   return (
               <View style={styles.dropEntry}>
                 <Picker
@@ -19,7 +20,11 @@ export default function DropDown({options, value, onChange}: Props) {
                   }}
                   style={styles.picker}
                   >
-             
+                  <Picker.Item 
+                    key="Choose from below"
+                    label="Choose from below"
+                    value="Make a selection"
+                  />  
                   {options.map((o) => (
                     <Picker.Item
                     key={o}
@@ -28,6 +33,7 @@ export default function DropDown({options, value, onChange}: Props) {
                     style={styles.dropDownText}
                     />
                   ))}
+
                 </Picker>
             </View>
     );
@@ -41,7 +47,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     },
   dropEntry: {
-    backgroundColor: '81B29A',
+    backgroundColor: '#81B29A',
     width: 240, 
     borderRadius: 16,
     overflow: 'hidden',

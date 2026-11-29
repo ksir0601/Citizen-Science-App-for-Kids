@@ -3,7 +3,7 @@ import NavBar from "@/components/NavBar";
 import EditableField from "@/components/reviewEdit";
 import { useProject } from "@/lib/ProjectContext";
 import { addObservation } from "@/lib/api";
-import { Link, router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Screen from "../components/Screen";
@@ -48,11 +48,13 @@ export default function Review() {
 
       {submitError ? <Text style={styles.error}>{submitError}</Text> : null}
       <View style={styles.footerRow}>
-        <Link href={{ pathname: "/project_dscr", params: {projectId} }} asChild>
-          <Pressable>
-            <Text style={styles.footerLeft}>Back</Text>
-          </Pressable>
-        </Link>
+       <Pressable
+         onPress={() => {
+           router.back();
+         }}
+       >
+         <Text style={styles.footerLeft}>Back</Text>
+       </Pressable>
         <Pressable onPress={handleSubmit}>
           <Text style={styles.footerRight}>Submit!</Text>
         </Pressable>
