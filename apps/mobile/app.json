@@ -25,8 +25,8 @@
       "package": "com.thelentomsteam.citizensciencejr"
     },
     "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "output": "single",
+      "favicon": "./assets/images/app_banner.png"
     },
     "plugins": [
       "expo-router",

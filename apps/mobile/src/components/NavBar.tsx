@@ -1,4 +1,4 @@
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 
@@ -8,12 +8,15 @@ export default function NavBar() {
     return (
 
     <View style={styles.row}>
-  
-   <Link href={{ pathname: '/project_dscr', params: { projectId } }}>     
-      <Pressable>
-            <Text style={styles.proj_desc}>Projects Description</Text>
-        </Pressable>
-    </Link>
+
+      <Pressable
+            onPress={() => {
+              router.push({ pathname: '/project_dscr', params: { projectId } });
+            }}
+          >
+            <Text style={styles.proj_desc}>Project Description</Text>
+          </Pressable>
+
     <Link href='/' asChild>
     <Pressable>
     <Text style={styles.logout}>Log Out</Text>

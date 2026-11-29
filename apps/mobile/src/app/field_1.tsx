@@ -2,7 +2,7 @@ import NavBar from "@/components/NavBar";
 import Screen from "@/components/Screen";
 import QuestionInput from "@/components/Switch";
 import { useProject } from "@/lib/ProjectContext";
-import { Link, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useDraftAnswer } from "./hooks/useDraftAnswer";
 
@@ -13,7 +13,6 @@ export default function Field_1() {
     .filter((q) => q.project_id === projectId)
     .sort((a, b) => a.position - b.position)[0];
   const {draft, setDraft, commit} = useDraftAnswer(question?.id ?? "")
-
 
 
   return (
@@ -36,16 +35,18 @@ export default function Field_1() {
     )}
 
     </View>
-    <Link href={{ pathname: '/field_2', params: { projectId } }} asChild onPress={commit}>
-        <Pressable>
-            <Text style={styles.entry}>
-                Next
-            </Text>
-        </Pressable>
-    </Link>
-    </Screen>
-  );
-}
+ 
+  <Pressable
+    onPress={() => {
+      commit();
+      router.push({ pathname: "/field_2", params: { projectId } });
+    }}
+  >
+    <Text style={styles.entry}>Next</Text>
+  </Pressable>
+      </Screen>
+    );
+  }
 
 const styles = StyleSheet.create({
   container: {
