@@ -1,7 +1,7 @@
 import NavBar from "@/components/NavBar";
 import QuestionInput from "@/components/Switch";
 import { useProject } from "@/lib/ProjectContext";
-import { router, useLocalSearchParams } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Screen from "../components/Screen";
 import { useDraftAnswer } from "./hooks/useDraftAnswer";
@@ -35,23 +35,22 @@ export default function Field_4() {
     
        
 
-       <View style={styles.footerRow}>
-       <Pressable
-         onPress={() => {
-           router.back();
-         }}
-       >
-         <Text style={styles.footerLeft}>Back</Text>
-       </Pressable>
-         <Pressable
-           onPress={() => {
-             commit();
-             router.push({ pathname: "/review", params: { projectId } });
-           }}
-         >
-           <Text style={styles.footerRight}>Next</Text>
-         </Pressable>
-       </View>
+    <View style={styles.footerRow}>
+    <Link href={{ pathname: '/field_3', params: { projectId } }} asChild onPress={commit}>
+        <Pressable>
+            <Text style={styles.footerLeft}>
+                Back
+            </Text>
+        </Pressable>
+    </Link>
+    <Link href={{ pathname: '/review', params: { projectId } }} asChild onPress={commit}>
+        <Pressable>
+            <Text style={styles.footerRight}>
+                Next
+            </Text>
+        </Pressable>
+    </Link>
+    </View>
     </Screen>
   );
 }

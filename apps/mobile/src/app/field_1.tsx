@@ -2,7 +2,7 @@ import NavBar from "@/components/NavBar";
 import Screen from "@/components/Screen";
 import QuestionInput from "@/components/Switch";
 import { useProject } from "@/lib/ProjectContext";
-import { router, useLocalSearchParams } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useDraftAnswer } from "./hooks/useDraftAnswer";
 
