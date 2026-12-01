@@ -11,7 +11,6 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="project_dscr" />
         <Stack.Screen name="field_id" />
-        <Stack.Screen name="review" />
       </Stack>
     </FormDataProvider>
   </ProjectProvider>
