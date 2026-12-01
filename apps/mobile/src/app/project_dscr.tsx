@@ -27,7 +27,7 @@ export default function ProjectDscr() {
 
       </View>
 
-    <Link href={{ pathname: "/field_1", params: { projectId: project.id } }} asChild>
+    <Link href={{ pathname: "/field_id", params: { projectId: project.id } }} asChild>
         <Pressable>
             <Text style={styles.entry}>
                 Add New Journal Entry
