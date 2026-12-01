@@ -14,8 +14,7 @@ type Props = {
 };
 
 export default function QuestionInput({ question, draft, setDraft }: Props) { 
-  console.log("QuestionInput", JSON.stringify(question?.type), question?.label);
-  console.log("question input rendered");
+
   switch (question.type) {
     case "dropdown":
       return (
