@@ -1,0 +1,88 @@
+import NavBar from "@/components/NavBar";
+import QuestionInput from "@/components/Switch";
+import { useProject } from "@/lib/ProjectContext";
+import { router, useLocalSearchParams } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Screen from "../components/Screen";
+import { useDraftAnswer } from "./hooks/useDraftAnswer";
+
+
+export default function Field_3() {
+  const { projectId } = useLocalSearchParams<{ projectId: string }>();
+  const { questions } = useProject();
+  const question = questions
+    .filter((q) => q.project_id === projectId)
+    .sort((a, b) => a.position - b.position)[2];
+
+    const {draft, setDraft, commit} = useDraftAnswer(question?.id ?? "")
+  
+    return (
+    <Screen> 
+     <NavBar/>
+    <View style={styles.container}>
+      <View>
+            <Text style={styles.description}>{question?.label}</Text>
+        
+          </View>
+          {question && (
+              <QuestionInput
+                question={question}
+                draft={draft}
+                setDraft={setDraft}
+              />
+            )}
+    </View>
+
+    <View style={styles.footerRow}>
+    <Pressable
+      onPress={() => {
+        router.back();
+      }}
+    >
+      <Text style={styles.footerLeft}>Back</Text>
+    </Pressable>
+      <Pressable
+        onPress={() => {
+          commit();
+          router.push({ pathname: "/field_4", params: { projectId } });
+        }}
+      >
+        <Text style={styles.footerRight}>Next</Text>
+      </Pressable>
+    </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 40,
+    borderRadius: 10,
+    margin: 20,
+  },
+
+  description: {
+    fontSize: 14,
+    lineHeight: 22,
+    color: '#CCCCCC',
+  },
+  footerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    top: 100,
+  },
+  footerLeft:{
+    fontSize: 14,
+    lineHeight: 22,
+    color: '#CCCCCC',
+    paddingRight: 75,
+  },
+  footerRight:{
+    fontSize: 14,
+    lineHeight: 22,
+    color: '#CCCCCC',
+    paddingLeft: 75,
+    },
+});
