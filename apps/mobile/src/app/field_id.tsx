@@ -1,3 +1,9 @@
+// =====================================================================================
+// Citation: As of 11/30/2026 Portions of this code were generated with the help of Claude. 
+// The GenAi interaction lead to the solution regarding dynamic page generation.
+// File Owner: Thomas
+//=======================================================================================
+
 import NavBar from "@/components/NavBar";
 import Screen from "@/components/Screen";
 import QuestionInput from "@/components/Switch";
