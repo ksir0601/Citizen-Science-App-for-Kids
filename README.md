@@ -1,9 +1,9 @@
 # Citizen Science App for Kids
 The Citizen Science App for Kids is a cross-platform mobile app for K-8 students to collect observations for science projects, plus a website where teachers can create projects, see results, and download the data as a CSV. 
 
-**Live site (teachers):** https://citizen-science-kids.vercel.app
-**Android app (test build):**
-**Demo video:** 
+**Live admin website (teachers):** https://citizen-science-kids.vercel.app
+
+**Live mobile expo web version (students):** https://citizen-science-jr.expo.app/
 
 **Status:** Final version for the Oregon State University capstone, Fall 2026 (submitted Nov 30, 2026).
 
